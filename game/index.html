@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN REACH — Chart the Kestrel Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" width="1280" height="720"></canvas>
+
+  <div id="hud-top-left" class="panel">
+    <div id="game-title">LUMEN REACH</div>
+    <div class="hud-line"><span class="hud-label">MISSION</span> <span id="clock">00:00</span></div>
+    <div class="hud-line"><span class="hud-label">OBJECTIVE</span> <span id="objective"></span></div>
+  </div>
+
+  <div id="hud-top-right" class="panel">
+    <canvas id="minimap" width="200" height="140"></canvas>
+    <div class="res-row"><span class="hud-label">FUEL</span><div class="bar"><div id="fuel-bar" class="bar-fill fuel"></div></div><span id="fuel-text" class="res-num"></span></div>
+    <div class="res-row"><span class="hud-label">HULL</span><div class="bar"><div id="hull-bar" class="bar-fill hull"></div></div><span id="hull-text" class="res-num"></span></div>
+    <div class="res-row"><span class="hud-label">CREDITS</span><span id="credits" class="res-num"></span><span class="hud-label">DATA</span><span id="data-count" class="res-num"></span></div>
+    <div class="res-row btn-row">
+      <button id="btn-chart" class="hud-btn">STAR CHART (M)</button>
+      <button id="btn-sound" class="hud-btn">SOUND ON</button>
+    </div>
+  </div>
+
+  <div id="hud-log" class="panel">
+    <div class="panel-title">DISCOVERY LOG</div>
+    <ul id="log-list"></ul>
+  </div>
+
+  <div id="hud-help" class="panel">
+    WASD / arrows thrust &nbsp;·&nbsp; Shift boost &nbsp;·&nbsp; E scan &nbsp;·&nbsp; click to fly &nbsp;·&nbsp; H dock &nbsp;·&nbsp; M chart &nbsp;·&nbsp; P pause
+  </div>
+
+  <div id="hint"></div>
+  <div id="toasts"></div>
+
+  <div id="overlay-title" class="overlay">
+    <div class="overlay-card">
+      <div class="overlay-kicker">A DEEP-SPACE SURVEY</div>
+      <h1>LUMEN REACH</h1>
+      <p class="overlay-sub">Chart the Kestrel Reach. Twelve sites, one ancient signal.</p>
+      <p class="overlay-body">Fly the survey skiff <b>SSV Lumen</b> across eight star systems. Thrust burns fuel, so every route is a decision. Hold <b>E</b> near a planet, a derelict or an anomaly to scan it — each find pays credits and fills the log. Dock at Holloway Station to refuel, repair and buy upgrades. Chart eight sites and the long-range array will catch a signal: the Ancient Beacon. Chart all twelve and the survey is complete.</p>
+      <button id="btn-begin" class="big-btn">BEGIN SURVEY</button>
+      <p class="overlay-foot">WASD thrust · Shift boost · E scan · click to set a waypoint · H dock · M star chart</p>
+    </div>
+  </div>
+
+  <div id="overlay-chart" class="overlay">
+    <div class="overlay-card wide">
+      <div class="overlay-kicker">STAR CHART — KESTREL REACH</div>
+      <h2>Where to go next</h2>
+      <p class="overlay-body">Click a system to set the autopilot. Green checks are charted; amber circles are still waiting.</p>
+      <div id="chart-list"></div>
+      <button id="btn-close-chart" class="big-btn">CLOSE CHART</button>
+    </div>
+  </div>
+
+  <div id="overlay-shop" class="overlay">
+    <div class="overlay-card">
+      <div class="overlay-kicker">HOLLOWAY STATION — OUTFITTER</div>
+      <h2>Ship upgrades</h2>
+      <p class="overlay-body">Fuel is full. Spend credits on the skiff before you head back out.</p>
+      <div id="shop-list"></div>
+      <div class="overlay-actions">
+        <button id="btn-undock" class="big-btn">UNDOCK (H)</button>
+        <button id="btn-close-shop" class="ghost-btn">KEEP BROWSING</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-pause" class="overlay">
+    <div class="overlay-card">
+      <h2>Paused</h2>
+      <p class="overlay-body">The Reach waits. Your fuel does not burn while paused.</p>
+      <button id="btn-resume" class="big-btn">RESUME (P)</button>
+      <button id="btn-restart" class="ghost-btn">RESTART RUN (R)</button>
+    </div>
+  </div>
+
+  <div id="overlay-win" class="overlay">
+    <div class="overlay-card">
+      <div class="overlay-kicker">SURVEY COMPLETE</div>
+      <h1>The Beacon answers</h1>
+      <p class="overlay-body">All twelve sites charted. The First-light archive is yours — and the Reach finally has a map.</p>
+      <p id="win-score" class="win-score"></p>
+      <button id="btn-restart-win" class="big-btn">FLY AGAIN (R)</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
